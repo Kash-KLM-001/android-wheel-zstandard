@@ -73,7 +73,7 @@ jobs:
           cd /tmp/src/work
 
           # fix upstream setup.py NameError when py39compat is unavailable
-          sed -i "s/^if py39compat:/py39compat = globals().get('py39compat')\nif py39compat:/" setup.py
+          python3 -c "p='setup.py'; s=open(p).read(); open(p,'w').write(('py39compat=None\n'+s) if 'py39compat = None' not in s and 'py39compat=None' not in s else s)"
           python -m pip wheel --no-build-isolation --no-deps --wheel-dir /tmp/wheels .
           ls -lh /tmp/wheels/*.whl
 
