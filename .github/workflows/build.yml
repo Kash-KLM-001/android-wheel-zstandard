@@ -74,15 +74,15 @@ jobs:
 
           # fix upstream setup.py NameError when py39compat is unavailable
           python3 - <<'PYFIX'
-from pathlib import Path
-p=Path('setup.py')
-s=p.read_text()
-needle='    if py39compat:'
-rep='    py39compat = globals().get("py39compat", None)\n    if py39compat:'
-if needle in s and 'globals().get("py39compat"' not in s:
-    p.write_text(s.replace(needle, rep, 1))
-    print('patched setup.py')
-PYFIX
+          from pathlib import Path
+          p=Path('setup.py')
+          s=p.read_text()
+          needle='    if py39compat:'
+          rep='    py39compat = globals().get("py39compat", None)\n    if py39compat:'
+          if needle in s and 'globals().get("py39compat"' not in s:
+              p.write_text(s.replace(needle, rep, 1))
+              print('patched setup.py')
+          PYFIX
           python -m pip wheel --no-build-isolation --no-deps --wheel-dir /tmp/wheels .
           ls -lh /tmp/wheels/*.whl
 
